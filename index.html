@@ -1,213 +1,24 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#08080a">
-  <meta name="description" content="負けたくない。だから、また行く。前回を記録し、成長を見つめ、仲間と競う。筋トレ記録アプリ Strive。">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://strive-lp-xi.vercel.app/">
-  <meta property="og:image" content="https://strive-lp-xi.vercel.app/assets/ogp.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://strive-lp-xi.vercel.app/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYTA5MGUiLz48cGF0aCBkPSJNMTMgNDcgMjkgMTVoMTBMMjMgNDd6bTE3IDAgMTYtMzJoN0wzNyA0N3oiIGZpbGw9IiNlZjMzNGYiLz48L3N2Zz4=">
-  <meta property="og:locale" content="ja_JP">
-  <meta property="og:title" content="Strive — 負けたくない。だから、また行く。">
-  <meta property="og:description" content="記録を、次の一歩に。筋トレ記録・分析・バトルアプリ Strive。">
-  <meta name="apple-itunes-app" content="app-id=6770878590">
-  <title>Strive — 負けたくない。だから、また行く。</title>
-  <link rel="preload" as="image" href="assets/record.webp" fetchpriority="high">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&amp;family=Noto+Sans+JP:wght@400;500;600;700;800;900&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="premium-motion.css">
-  <link rel="stylesheet" href="mobile-polish.css">
-  <link rel="stylesheet" href="store-links.css">
-  <link rel="stylesheet" href="typography.css">
-  
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#08080a"/>
+<title>Strive — 負けたくない。だから、また行く。</title>
+<meta name="description" content="前回の記録をすぐ確認。自己ベストと成長を可視化し、仲間と競う。iOS・Android対応の筋トレ記録アプリ Strive。"/>
+<link rel="canonical" href="https://strive-lp-xi.vercel.app/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="ja_JP"/>
+<meta property="og:url" content="https://strive-lp-xi.vercel.app/"/>
+<meta property="og:title" content="Strive — BEAT YESTERDAY."/>
+<meta property="og:description" content="負けたくない。だから、また行く。記録・分析・フレンドランキングで、昨日の自分を超える。"/>
+<meta property="og:image" content="https://strive-lp-xi.vercel.app/assets/ogp.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="apple-itunes-app" content="app-id=6770878590"/>
+<link rel="icon" href="/assets/icon.webp" type="image/webp"/>
+<link rel="preload" as="image" href="/assets/record.webp" fetchpriority="high"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Strive","applicationCategory":"HealthApplication","operatingSystem":"iOS, Android","url":"https://strive-lp-xi.vercel.app/","downloadUrl":["https://apps.apple.com/jp/app/strive/id6770878590","https://play.google.com/store/apps/details?id=com.shogodev.strive"]}</script>
+<noscript><style>.product-journey{height:auto!important}.product-sticky{position:relative!important;height:auto!important}.feature-copy-area{height:auto!important}.feature-copy{position:static!important;opacity:1!important;visibility:visible!important;margin:40px 0}.product-visual{min-height:500px}.product-layout{align-items:start}.feature-tabs,.motion-toggle{display:none!important}</style></noscript>
 </head>
-<body>
-  <a class="skip-link" href="#main">本文へ移動</a>
-  <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
-
-  <header class="header" id="header">
-    <a class="logo" href="#top" aria-label="STRIVE ホーム"><span class="logo__slash" aria-hidden="true"></span><span>STRIVE<span class="logo__stop">.</span></span></a>
-    <nav class="header__nav" aria-label="メインナビゲーション">
-      <a href="#philosophy">PHILOSOPHY</a>
-      <a href="#experience">EXPERIENCE</a>
-      <a href="#battle">BATTLE</a>
-    </nav>
-    <a class="header__download" href="#download" aria-label="ダウンロード先を選択">GET THE APP <span aria-hidden="true">↗</span></a>
-  </header>
-
-  <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-heading">
-      <div class="hero__photo" aria-hidden="true"></div>
-      <div class="hero__grain" aria-hidden="true"></div>
-      <div class="hero__glow" aria-hidden="true"></div>
-      <div class="hero__content container">
-        <div class="hero__text">
-          <p class="micro"><span class="red-rule"></span> BUILT FOR THE NEXT REP</p>
-          <div class="hero__brand" aria-hidden="true"><span>S</span>TRIVE<span class="hero__brand-dot">.</span></div>
-          <h1 id="hero-heading" class="hero__headline">負けたくない。<br><em>だから、また行く。</em></h1>
-          <p class="hero__description">記録する。比べる。悔しくなる。<br>その気持ちが、次のトレーニングへ向かう力になる。</p>
-          <div class="hero__actions">
-            <div class="store-links store-links--hero" role="group" aria-label="Striveのダウンロード先">
-              <a class="store-link store-link--ios" href="https://apps.apple.com/jp/app/strive/id6770878590" aria-label="App StoreでStriveをダウンロード">
-                <img class="store-badge store-badge--apple" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" width="180" height="53" alt="Download on the App Store" loading="eager" decoding="async">
-              </a>
-              <a class="store-link store-link--android" href="https://play.google.com/store/apps/details?id=com.shogodev.strive" aria-label="Google PlayでStriveをダウンロード">
-                <img class="store-badge store-badge--google" src="https://play.google.com/intl/en_us/badges/static/images/badges/ja_badge_web_generic.png" width="180" height="62" alt="Google Playで手に入れよう" loading="eager" decoding="async">
-              </a>
-            </div>
-            <a class="text-action" href="#philosophy">DISCOVER STRIVE <span aria-hidden="true">↓</span></a>
-          </div>
-          <p class="hero__note"><span class="live-dot" aria-hidden="true"></span> AVAILABLE ON iOS &amp; ANDROID <span class="slash-sep">/</span> MADE BY A LIFTER</p>
-        </div>
-        <div class="hero__phones" id="hero-stage" aria-label="Striveの実際のHOME・LOG・DATA画面">
-          <div class="stage-ring stage-ring--first" aria-hidden="true"></div>
-          <div class="stage-ring stage-ring--second" aria-hidden="true"></div>
-          <div class="device device--hero device--left"><img src="assets/home.webp" width="1179" height="2556" alt="HOME。今日のワークアウトと今週の進捗を表示。" loading="eager"></div>
-          <div class="device device--hero device--center"><img src="assets/record.webp" width="1179" height="2556" alt="LOG。前回の重量と回数を見ながら今回のセットを記録。" fetchpriority="high"></div>
-          <div class="device device--hero device--right"><img src="assets/analytics.webp" width="1179" height="2556" alt="DATA。16.5t、7回、成長スコア62を表示したアプリの分析画面。" loading="eager"></div>
-          <div class="hero__phones-caption" aria-hidden="true"><span>ACTUAL APP SCREENS</span><span>STRIVE / 2026</span></div>
-        </div>
-      </div>
-      <div class="hero__bottom container" aria-hidden="true"><span>THE DRIVE TO RETURN.</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
-    </section>
-
-    <div class="identity-strip" aria-label="Striveの体験：記録、比較、反骨心、成長">
-      <div class="identity-strip__track" aria-hidden="true"><span>RECORD</span><i>✳</i><span>COMPARE</span><i>✳</i><span>COMPETE</span><i>✳</i><span>REPEAT</span><i>✳</i><span>RECORD</span><i>✳</i><span>COMPARE</span><i>✳</i><span>COMPETE</span><i>✳</i><span>REPEAT</span><i>✳</i></div>
-    </div>
-
-    <section id="philosophy" class="philosophy chapter" aria-labelledby="philosophy-title">
-      <div class="philosophy__ambient" aria-hidden="true"></div>
-      <div class="container philosophy__layout">
-        <div class="philosophy__copy reveal">
-          <div class="chapter-label"><span>01 /</span> THE PHILOSOPHY</div>
-          <h2 id="philosophy-title" class="chapter-title">継続は、<br><em>気合いじゃない。</em></h2>
-          <p class="lead">記録が、反骨心に火をつける。</p>
-          <p class="body-copy">昨日の自分を超えたい。仲間に負けたくない。<br>Striveは、そんな感情を「またジムへ行く」理由につなげるために生まれた。</p>
-        </div>
-        <div class="orbit reveal" id="strive-orbit" aria-label="記録する、比べる、反骨心、また行く、成長を知る、という循環">
-          <div class="orbit__circle" aria-hidden="true"></div>
-          <div class="orbit__middle"><span class="orbit__small">THE STRIVE LOOP</span><strong>STRIVE</strong><em>負けたくない。</em></div>
-          <div class="orbit__item orbit__item--one"><span>01</span><strong>記録する</strong><small>RECORD</small></div>
-          <div class="orbit__item orbit__item--two"><span>02</span><strong>比べる</strong><small>COMPARE</small></div>
-          <div class="orbit__item orbit__item--three"><span>03</span><strong>反骨心</strong><small>THE SPARK</small></div>
-          <div class="orbit__item orbit__item--four"><span>04</span><strong>また行く</strong><small>RETURN</small></div>
-          <div class="orbit__item orbit__item--five"><span>05</span><strong>成長を知る</strong><small>GROW</small></div>
-        </div>
-      </div>
-      <div class="container philosophy__footnote reveal"><span>TRACK → COMPARE → WANT MORE → RETURN → GROW</span><span>ONE MORE SESSION. ONE MORE REP.</span></div>
-    </section>
-
-    <!-- One continuously scrolling product narrative, not three separate slides. -->
-    <section id="experience" class="experience-journey" aria-labelledby="journey-title">
-      <div class="journey__wash" aria-hidden="true"></div>
-      <div class="container journey__intro reveal">
-        <div class="chapter-label"><span>02 /</span> THE EXPERIENCE</div>
-        <div class="journey__intro-grid">
-          <h2 id="journey-title" class="chapter-title">昨日の自分を、<br><em>超えていく体験。</em></h2>
-          <p class="body-copy">操作するためにジムへ行くんじゃない。<br>記録が次の行動につながる、その流れをひとつのアプリに。</p>
-        </div>
-      </div>
-      <div class="container journey__layout">
-        <div class="journey__visual-frame" aria-label="スクロールで切り替わるStriveの実際のアプリ画面">
-          <div class="journey__scene" id="journey-scene" data-current="record">
-            <div class="journey__aura" aria-hidden="true"></div>
-            <span class="journey__outline" aria-hidden="true">01</span>
-            <div class="journey__ring journey__ring--one" aria-hidden="true"></div>
-            <div class="journey__ring journey__ring--two" aria-hidden="true"></div>
-            <div class="device journey-phone journey-phone--home" aria-hidden="true"><img src="assets/home.webp" width="1179" height="2556" loading="lazy" alt=""></div>
-            <div class="device journey-phone journey-phone--record" aria-hidden="true"><img src="assets/record.webp" width="1179" height="2556" loading="lazy" alt=""></div>
-            <div class="device journey-phone journey-phone--analytics" aria-hidden="true"><img src="assets/analytics.webp" width="1179" height="2556" loading="lazy" alt=""></div>
-            <div class="device journey-phone journey-phone--battle" aria-hidden="true"><img src="assets/battle.webp" width="1179" height="2556" loading="lazy" alt=""></div>
-            <div class="journey__scene-foot"><span>REAL APP / iOS</span><span id="journey-caption" aria-live="off">WORKOUT RECORD</span></div>
-          </div>
-          <div class="journey__control" role="group" aria-label="機能紹介を切り替える">
-            <button class="journey__dot is-current" type="button" data-jump="record" aria-label="記録を見る" aria-pressed="true"><span>01</span> RECORD</button>
-            <button class="journey__dot" type="button" data-jump="analysis" aria-label="分析を見る" aria-pressed="false"><span>02</span> ANALYZE</button>
-            <button class="journey__dot" type="button" data-jump="battle" aria-label="バトルを見る" aria-pressed="false"><span>03</span> BATTLE</button>
-          </div>
-        </div>
-        <div class="journey__narrative">
-          <article class="journey__step is-current" id="record" data-journey-step="record" aria-labelledby="record-title">
-            <div class="journey__step-inner">
-              <div class="journey__eyebrow"><span class="journey__step-number">01</span><span>RECORD / YOUR LAST SET</span></div>
-              <h3 id="record-title">前回重量を、<br><em>忘れない。</em></h3>
-              <p class="journey__lead">トレーニング中の迷いを、最小限に。</p>
-              <p class="body-copy">前回の重量と回数を、その場で確認。セットを素早く記録して、休憩タイマーでテンポを保つ。操作より、次の一回に集中できるように。</p>
-              <div class="journey__notes"><span>前回記録をすぐ確認</span><span>セット入力</span><span>休憩タイマー</span></div>
-            </div>
-          </article>
-          <article class="journey__step" id="analysis" data-journey-step="analysis" aria-labelledby="analysis-title">
-            <div class="journey__step-inner">
-              <div class="journey__eyebrow"><span class="journey__step-number">02</span><span>ANALYZE / SEE YOUR PROGRESS</span></div>
-              <h3 id="analysis-title">積み上げを、<br><em>数字で実感する。</em></h3>
-              <p class="journey__lead">努力を、見えるものに。</p>
-              <p class="body-copy">トレーニング回数、ボリューム、自己ベスト。何気なく重ねてきた一回が、次の目標を教えてくれる。</p>
-              <div class="journey__notes"><span>回数・頻度</span><span>ボリューム</span><span>成長スコア</span></div>
-            </div>
-          </article>
-          <article class="journey__step" id="battle" data-journey-step="battle" aria-labelledby="battle-title">
-            <div class="journey__step-inner">
-              <div class="journey__eyebrow"><span class="journey__step-number">03</span><span>BATTLE / FIND YOUR RIVAL</span></div>
-              <h3 id="battle-title">一人の記録を、<br><em>競争に変える。</em></h3>
-              <p class="journey__lead">強さだけが、勝ちじゃない。</p>
-              <p class="body-copy">続けた回数でも、自己ベストの更新でも。友達の頑張りが、「次は負けたくない」と思うきっかけになる。</p>
-              <div class="journey__modes"><div><small>01 / CONSISTENCY</small><strong>継続で勝つ。</strong></div><div><small>02 / PROGRESS</small><strong>PRで超える。</strong></div></div>
-            </div>
-          </article>
-        </div>
-      </div>
-      <div class="container journey__endnote"><span>RECORD</span><span aria-hidden="true">→</span><span>ANALYZE</span><span aria-hidden="true">→</span><span>COMPETE</span><span aria-hidden="true">→</span><span>REPEAT.</span></div>
-    </section>
-
-    <section class="mission" aria-labelledby="mission-title">
-      <div class="mission__ambient" aria-hidden="true"></div>
-      <div class="container mission__content reveal">
-        <p class="micro"><span class="red-rule"></span> THE REASON BEHIND STRIVE</p>
-        <h2 id="mission-title">自分が欲しかった。<br><em>だから、自分で作った。</em></h2>
-        <p>毎日のトレーニングで感じた小さな不便と、成長したい気持ち。<br>その両方を知る一人のユーザーとして、Striveを開発した。</p>
-      </div>
-    </section>
-
-    <section class="download" id="download" aria-labelledby="download-title">
-      <div class="download__background" aria-hidden="true"></div>
-      <div class="container download__content reveal">
-        <span class="download__brand" aria-hidden="true">STRIVE</span>
-        <p class="micro">YOUR NEXT REP STARTS HERE.</p>
-        <h2 id="download-title">負けたくない。<br><em>だから、また行く。</em></h2>
-        <p class="download__tagline">悔しさを、強さに変えろ。</p>
-        <div class="store-links store-links--final" role="group" aria-label="Striveのダウンロード先">
-              <a class="store-link store-link--ios" href="https://apps.apple.com/jp/app/strive/id6770878590" aria-label="App StoreでStriveをダウンロード">
-                <img class="store-badge store-badge--apple" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" width="180" height="53" alt="Download on the App Store" loading="lazy" decoding="async">
-              </a>
-              <a class="store-link store-link--android" href="https://play.google.com/store/apps/details?id=com.shogodev.strive" aria-label="Google PlayでStriveをダウンロード">
-                <img class="store-badge store-badge--google" src="https://play.google.com/intl/en_us/badges/static/images/badges/ja_badge_web_generic.png" width="180" height="62" alt="Google Playで手に入れよう" loading="lazy" decoding="async">
-              </a>
-            </div>
-        <small>iOS &amp; ANDROID / APP STORE &amp; GOOGLE PLAY</small>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer__top"><a class="logo" href="#top" aria-label="STRIVE トップ"><span class="logo__slash" aria-hidden="true"></span><span>STRIVE<span class="logo__stop">.</span></span></a><p>負けたくない。だから、また行く。</p></div>
-    <div class="container footer__bottom">
-      <nav aria-label="フッターナビゲーション">
-        <a href="https://apps.apple.com/jp/app/strive/id6770878590">App Store</a>
-        <a href="https://play.google.com/store/apps/details?id=com.shogodev.strive">Google Play</a>
-        <a href="https://jcm2bd9rn5-cyber.github.io/strive-legal/">Privacy Policy</a>
-        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Service</a>
-        <a href="mailto:shougo.12345@outlook.jp">Support</a>
-        <a href="https://github.com/jcm2bd9rn5-cyber/strive-lp">GitHub</a>
-      </nav>
-      <span>© 2026 STRIVE</span>
-    </div>
-    <p class="store-trademarks container">Apple、Appleのロゴ、App Storeは、米国およびその他の国で登録されたApple Inc.の商標です。Google PlayおよびGoogle PlayのロゴはGoogle LLCの商標です。</p>
-  </footer>
-<script src="premium-motion.js" defer></script>
-</body>
+<body><div id="root"><!--app-html--></div><script type="module" src="/src/main.tsx"></script></body>
 </html>

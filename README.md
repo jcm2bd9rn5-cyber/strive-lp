@@ -1,36 +1,34 @@
-# Strive — Product Website
+# Strive — BEAT YESTERDAY.
 
-筋トレ記録アプリStriveの公式ランディングページ。実際の画面と開発背景を伝え、App Storeへつなぐ静的Webサイトです。
+Cinematic, prerendered React/TypeScript landing page for the existing Strive iOS/Android app. Actual app screens, six-scene scroll choreography, real Paper Shaders WebGL2 lighting, sample analytics and interactive sample ranking.
 
-[公式サイト](https://strive-lp-xi.vercel.app/) · [App Store](https://apps.apple.com/jp/app/strive/id6770878590) · [開発者](https://github.com/jcm2bd9rn5-cyber)
+## Develop
 
-![Striveの紹介画像](assets/ogp.jpg)
-
-## 実装
-
-- HTML / CSS / JavaScript。ビルド工程・npm依存なし。
-- 実画面を使ったスマートフォン表示と、狭い画面向けの横スクロール。
-- キーボード操作、動きを抑える設定、画像の代替テキストへの配慮。
-- メタ情報・OGP・サイトマップ、App Storeと問い合わせへの導線。
-
-## ローカルで見る
+Node 22.12+ (verified on Node 26), npm.
 
 ```sh
-git clone https://github.com/jcm2bd9rn5-cyber/strive-lp.git
-cd strive-lp
-python3 -m http.server 4173
+npm ci
+npm run dev
+npm run build
+npm run preview -- --port 4173
 ```
-[http://localhost:4173/](http://localhost:4173/) を開きます。
 
-## 構成
+Build generates static HTML with React DOM server rendering after Vite compilation. No backend, new account, runtime secret or database is needed. `public/` preserves `/assets/*`, `/app-ads.txt`, `/robots.txt` and `/sitemap.xml`. Canonical and OGP remain the existing production URL.
 
-| ファイル | 役割 |
-| --- | --- |
-| [index.html](index.html) | ページ本文・メタ情報・各リンク |
-| [css/style.css](css/style.css) | 全体のレイアウトとレスポンシブ表示 |
-| [css/hero.css](css/hero.css) | ヒーロー・端末フレーム・ストアプレビュー |
-| [js/main.js](js/main.js) | スクロール時の表示演出 |
-| [assets/](assets/) | アイコン・実画面・公開ストア画像 |
-| [vercel.json](vercel.json) | Vercel設定 |
+## Verification
 
-[起動・確認手順](QUICKSTART.md) · [編集ガイド](CONTRIBUTING.md) · [保守メモ](ROADMAP.md) · [画像・掲載情報の記録](docs/content-notes.md)
+Start the preview at 127.0.0.1:4173, install Chromium with `npx playwright install chromium` if needed, then `npm test`. Tests cover five viewport sizes, six product scenes, six analytics controls, sample ranking reorder, store URLs, pause, reduced motion, no WebGL, no JS, and browser errors. `BASE_URL`, `OUTPUT_DIR` and `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` are optional overrides. Screenshots/results default to ignored `test-results/`.
+
+## Source and design
+
+- `DESIGN.md`: Strive design system and integrated Refero guidance.
+- `design/references.md`: original site/PR research and all requested suppliers.
+- `design/components.md`: actual distributions, versions, terms and modifications.
+- `design/animations.md`: motion, accessibility and resource budgets.
+- `THIRD_PARTY_LICENSES.md`, `licenses/`: original licenses and usage limits.
+
+The full original SELENE ZIP is not redistributed. No Scroll Shaders or uberdesigner Pro code was copied. Consult the recorded Scrolltide free-item license ambiguity before commercial production release.
+
+## Deployment
+
+`vercel.json` builds `npm run build` and serves `dist`. Work stays on a new redesign branch; create a Vercel **preview** from that exact Git revision. Never promote or merge this branch to production without owner review.
