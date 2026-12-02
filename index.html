@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#08080a">
-  <meta name="description" content="負けたくない。だから、また行く。前回を記録し、成長を見つめ、仲間と競う。筋トレ記録アプリ Strive。">
+  <meta name="description" content="前回の記録をすぐ確認。自己ベストと成長を可視化し、仲間と競う。iOS・Android対応の筋トレ記録アプリ Strive。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://strive-lp-xi.vercel.app/">
   <meta property="og:image" content="https://strive-lp-xi.vercel.app/assets/ogp.jpg">
@@ -15,199 +15,37 @@
   <meta property="og:title" content="Strive — 負けたくない。だから、また行く。">
   <meta property="og:description" content="記録を、次の一歩に。筋トレ記録・分析・バトルアプリ Strive。">
   <meta name="apple-itunes-app" content="app-id=6770878590">
-  <title>Strive — 負けたくない。だから、また行く。</title>
+  <title>Strive | 昨日の自分を超える筋トレ記録アプリ</title>
   <link rel="preload" as="image" href="assets/record.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&amp;family=Noto+Sans+JP:wght@400;500;600;700;800;900&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="premium-motion.css">
-  <link rel="stylesheet" href="mobile-polish.css">
-  <link rel="stylesheet" href="store-links.css">
-  <link rel="stylesheet" href="typography.css">
-  
-</head>
-<body>
-  <a class="skip-link" href="#main">本文へ移動</a>
-  <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
-
-  <header class="header" id="header">
-    <a class="logo" href="#top" aria-label="STRIVE ホーム"><span class="logo__slash" aria-hidden="true"></span><span>STRIVE<span class="logo__stop">.</span></span></a>
-    <nav class="header__nav" aria-label="メインナビゲーション">
-      <a href="#philosophy">PHILOSOPHY</a>
-      <a href="#experience">EXPERIENCE</a>
-      <a href="#battle">BATTLE</a>
-    </nav>
-    <a class="header__download" href="#download" aria-label="ダウンロード先を選択">GET THE APP <span aria-hidden="true">↗</span></a>
-  </header>
-
-  <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-heading">
-      <div class="hero__photo" aria-hidden="true"></div>
-      <div class="hero__grain" aria-hidden="true"></div>
-      <div class="hero__glow" aria-hidden="true"></div>
-      <div class="hero__content container">
-        <div class="hero__text">
-          <p class="micro"><span class="red-rule"></span> BUILT FOR THE NEXT REP</p>
-          <div class="hero__brand" aria-hidden="true"><span>S</span>TRIVE<span class="hero__brand-dot">.</span></div>
-          <h1 id="hero-heading" class="hero__headline">負けたくない。<br><em>だから、また行く。</em></h1>
-          <p class="hero__description">記録する。比べる。悔しくなる。<br>その気持ちが、次のトレーニングへ向かう力になる。</p>
-          <div class="hero__actions">
-            <div class="store-links store-links--hero" role="group" aria-label="Striveのダウンロード先">
-              <a class="store-link store-link--ios" href="https://apps.apple.com/jp/app/strive/id6770878590" aria-label="App StoreでStriveをダウンロード">
-                <img class="store-badge store-badge--apple" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" width="180" height="53" alt="Download on the App Store" loading="eager" decoding="async">
-              </a>
-              <a class="store-link store-link--android" href="https://play.google.com/store/apps/details?id=com.shogodev.strive" aria-label="Google PlayでStriveをダウンロード">
-                <img class="store-badge store-badge--google" src="https://play.google.com/intl/en_us/badges/static/images/badges/ja_badge_web_generic.png" width="180" height="62" alt="Google Playで手に入れよう" loading="eager" decoding="async">
-              </a>
-            </div>
-            <a class="text-action" href="#philosophy">DISCOVER STRIVE <span aria-hidden="true">↓</span></a>
-          </div>
-          <p class="hero__note"><span class="live-dot" aria-hidden="true"></span> AVAILABLE ON iOS &amp; ANDROID <span class="slash-sep">/</span> MADE BY A LIFTER</p>
-        </div>
-        <div class="hero__phones" id="hero-stage" aria-label="Striveの実際のHOME・LOG・DATA画面">
-          <div class="stage-ring stage-ring--first" aria-hidden="true"></div>
-          <div class="stage-ring stage-ring--second" aria-hidden="true"></div>
-          <div class="device device--hero device--left"><img src="assets/home.webp" width="1179" height="2556" alt="HOME。今日のワークアウトと今週の進捗を表示。" loading="eager"></div>
-          <div class="device device--hero device--center"><img src="assets/record.webp" width="1179" height="2556" alt="LOG。前回の重量と回数を見ながら今回のセットを記録。" fetchpriority="high"></div>
-          <div class="device device--hero device--right"><img src="assets/analytics.webp" width="1179" height="2556" alt="DATA。16.5t、7回、成長スコア62を表示したアプリの分析画面。" loading="eager"></div>
-          <div class="hero__phones-caption" aria-hidden="true"><span>ACTUAL APP SCREENS</span><span>STRIVE / 2026</span></div>
-        </div>
-      </div>
-      <div class="hero__bottom container" aria-hidden="true"><span>THE DRIVE TO RETURN.</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
-    </section>
-
-    <div class="identity-strip" aria-label="Striveの体験：記録、比較、反骨心、成長">
-      <div class="identity-strip__track" aria-hidden="true"><span>RECORD</span><i>✳</i><span>COMPARE</span><i>✳</i><span>COMPETE</span><i>✳</i><span>REPEAT</span><i>✳</i><span>RECORD</span><i>✳</i><span>COMPARE</span><i>✳</i><span>COMPETE</span><i>✳</i><span>REPEAT</span><i>✳</i></div>
-    </div>
-
-    <section id="philosophy" class="philosophy chapter" aria-labelledby="philosophy-title">
-      <div class="philosophy__ambient" aria-hidden="true"></div>
-      <div class="container philosophy__layout">
-        <div class="philosophy__copy reveal">
-          <div class="chapter-label"><span>01 /</span> THE PHILOSOPHY</div>
-          <h2 id="philosophy-title" class="chapter-title">継続は、<br><em>気合いじゃない。</em></h2>
-          <p class="lead">記録が、反骨心に火をつける。</p>
-          <p class="body-copy">昨日の自分を超えたい。仲間に負けたくない。<br>Striveは、そんな感情を「またジムへ行く」理由につなげるために生まれた。</p>
-        </div>
-        <div class="orbit reveal" id="strive-orbit" aria-label="記録する、比べる、反骨心、また行く、成長を知る、という循環">
-          <div class="orbit__circle" aria-hidden="true"></div>
-          <div class="orbit__middle"><span class="orbit__small">THE STRIVE LOOP</span><strong>STRIVE</strong><em>負けたくない。</em></div>
-          <div class="orbit__item orbit__item--one"><span>01</span><strong>記録する</strong><small>RECORD</small></div>
-          <div class="orbit__item orbit__item--two"><span>02</span><strong>比べる</strong><small>COMPARE</small></div>
-          <div class="orbit__item orbit__item--three"><span>03</span><strong>反骨心</strong><small>THE SPARK</small></div>
-          <div class="orbit__item orbit__item--four"><span>04</span><strong>また行く</strong><small>RETURN</small></div>
-          <div class="orbit__item orbit__item--five"><span>05</span><strong>成長を知る</strong><small>GROW</small></div>
-        </div>
-      </div>
-      <div class="container philosophy__footnote reveal"><span>TRACK → COMPARE → WANT MORE → RETURN → GROW</span><span>ONE MORE SESSION. ONE MORE REP.</span></div>
-    </section>
-
-    <!-- One continuously scrolling product narrative, not three separate slides. -->
-    <section id="experience" class="experience-journey" aria-labelledby="journey-title">
-      <div class="journey__wash" aria-hidden="true"></div>
-      <div class="container journey__intro reveal">
-        <div class="chapter-label"><span>02 /</span> THE EXPERIENCE</div>
-        <div class="journey__intro-grid">
-          <h2 id="journey-title" class="chapter-title">昨日の自分を、<br><em>超えていく体験。</em></h2>
-          <p class="body-copy">操作するためにジムへ行くんじゃない。<br>記録が次の行動につながる、その流れをひとつのアプリに。</p>
-        </div>
-      </div>
-      <div class="container journey__layout">
-        <div class="journey__visual-frame" aria-label="スクロールで切り替わるStriveの実際のアプリ画面">
-          <div class="journey__scene" id="journey-scene" data-current="record">
-            <div class="journey__aura" aria-hidden="true"></div>
-            <span class="journey__outline" aria-hidden="true">01</span>
-            <div class="journey__ring journey__ring--one" aria-hidden="true"></div>
-            <div class="journey__ring journey__ring--two" aria-hidden="true"></div>
-            <div class="device journey-phone journey-phone--home" aria-hidden="true"><img src="assets/home.webp" width="1179" height="2556" loading="lazy" alt=""></div>
-            <div class="device journey-phone journey-phone--record" aria-hidden="true"><img src="assets/record.webp" width="1179" height="2556" loading="lazy" alt=""></div>
-            <div class="device journey-phone journey-phone--analytics" aria-hidden="true"><img src="assets/analytics.webp" width="1179" height="2556" loading="lazy" alt=""></div>
-            <div class="device journey-phone journey-phone--battle" aria-hidden="true"><img src="assets/battle.webp" width="1179" height="2556" loading="lazy" alt=""></div>
-            <div class="journey__scene-foot"><span>REAL APP / iOS</span><span id="journey-caption" aria-live="off">WORKOUT RECORD</span></div>
-          </div>
-          <div class="journey__control" role="group" aria-label="機能紹介を切り替える">
-            <button class="journey__dot is-current" type="button" data-jump="record" aria-label="記録を見る" aria-pressed="true"><span>01</span> RECORD</button>
-            <button class="journey__dot" type="button" data-jump="analysis" aria-label="分析を見る" aria-pressed="false"><span>02</span> ANALYZE</button>
-            <button class="journey__dot" type="button" data-jump="battle" aria-label="バトルを見る" aria-pressed="false"><span>03</span> BATTLE</button>
-          </div>
-        </div>
-        <div class="journey__narrative">
-          <article class="journey__step is-current" id="record" data-journey-step="record" aria-labelledby="record-title">
-            <div class="journey__step-inner">
-              <div class="journey__eyebrow"><span class="journey__step-number">01</span><span>RECORD / YOUR LAST SET</span></div>
-              <h3 id="record-title">前回重量を、<br><em>忘れない。</em></h3>
-              <p class="journey__lead">トレーニング中の迷いを、最小限に。</p>
-              <p class="body-copy">前回の重量と回数を、その場で確認。セットを素早く記録して、休憩タイマーでテンポを保つ。操作より、次の一回に集中できるように。</p>
-              <div class="journey__notes"><span>前回記録をすぐ確認</span><span>セット入力</span><span>休憩タイマー</span></div>
-            </div>
-          </article>
-          <article class="journey__step" id="analysis" data-journey-step="analysis" aria-labelledby="analysis-title">
-            <div class="journey__step-inner">
-              <div class="journey__eyebrow"><span class="journey__step-number">02</span><span>ANALYZE / SEE YOUR PROGRESS</span></div>
-              <h3 id="analysis-title">積み上げを、<br><em>数字で実感する。</em></h3>
-              <p class="journey__lead">努力を、見えるものに。</p>
-              <p class="body-copy">トレーニング回数、ボリューム、自己ベスト。何気なく重ねてきた一回が、次の目標を教えてくれる。</p>
-              <div class="journey__notes"><span>回数・頻度</span><span>ボリューム</span><span>成長スコア</span></div>
-            </div>
-          </article>
-          <article class="journey__step" id="battle" data-journey-step="battle" aria-labelledby="battle-title">
-            <div class="journey__step-inner">
-              <div class="journey__eyebrow"><span class="journey__step-number">03</span><span>BATTLE / FIND YOUR RIVAL</span></div>
-              <h3 id="battle-title">一人の記録を、<br><em>競争に変える。</em></h3>
-              <p class="journey__lead">強さだけが、勝ちじゃない。</p>
-              <p class="body-copy">続けた回数でも、自己ベストの更新でも。友達の頑張りが、「次は負けたくない」と思うきっかけになる。</p>
-              <div class="journey__modes"><div><small>01 / CONSISTENCY</small><strong>継続で勝つ。</strong></div><div><small>02 / PROGRESS</small><strong>PRで超える。</strong></div></div>
-            </div>
-          </article>
-        </div>
-      </div>
-      <div class="container journey__endnote"><span>RECORD</span><span aria-hidden="true">→</span><span>ANALYZE</span><span aria-hidden="true">→</span><span>COMPETE</span><span aria-hidden="true">→</span><span>REPEAT.</span></div>
-    </section>
-
-    <section class="mission" aria-labelledby="mission-title">
-      <div class="mission__ambient" aria-hidden="true"></div>
-      <div class="container mission__content reveal">
-        <p class="micro"><span class="red-rule"></span> THE REASON BEHIND STRIVE</p>
-        <h2 id="mission-title">自分が欲しかった。<br><em>だから、自分で作った。</em></h2>
-        <p>毎日のトレーニングで感じた小さな不便と、成長したい気持ち。<br>その両方を知る一人のユーザーとして、Striveを開発した。</p>
-      </div>
-    </section>
-
-    <section class="download" id="download" aria-labelledby="download-title">
-      <div class="download__background" aria-hidden="true"></div>
-      <div class="container download__content reveal">
-        <span class="download__brand" aria-hidden="true">STRIVE</span>
-        <p class="micro">YOUR NEXT REP STARTS HERE.</p>
-        <h2 id="download-title">負けたくない。<br><em>だから、また行く。</em></h2>
-        <p class="download__tagline">悔しさを、強さに変えろ。</p>
-        <div class="store-links store-links--final" role="group" aria-label="Striveのダウンロード先">
-              <a class="store-link store-link--ios" href="https://apps.apple.com/jp/app/strive/id6770878590" aria-label="App StoreでStriveをダウンロード">
-                <img class="store-badge store-badge--apple" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" width="180" height="53" alt="Download on the App Store" loading="lazy" decoding="async">
-              </a>
-              <a class="store-link store-link--android" href="https://play.google.com/store/apps/details?id=com.shogodev.strive" aria-label="Google PlayでStriveをダウンロード">
-                <img class="store-badge store-badge--google" src="https://play.google.com/intl/en_us/badges/static/images/badges/ja_badge_web_generic.png" width="180" height="62" alt="Google Playで手に入れよう" loading="lazy" decoding="async">
-              </a>
-            </div>
-        <small>iOS &amp; ANDROID / APP STORE &amp; GOOGLE PLAY</small>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer__top"><a class="logo" href="#top" aria-label="STRIVE トップ"><span class="logo__slash" aria-hidden="true"></span><span>STRIVE<span class="logo__stop">.</span></span></a><p>負けたくない。だから、また行く。</p></div>
-    <div class="container footer__bottom">
-      <nav aria-label="フッターナビゲーション">
-        <a href="https://apps.apple.com/jp/app/strive/id6770878590">App Store</a>
-        <a href="https://play.google.com/store/apps/details?id=com.shogodev.strive">Google Play</a>
-        <a href="https://jcm2bd9rn5-cyber.github.io/strive-legal/">Privacy Policy</a>
-        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Service</a>
-        <a href="mailto:shougo.12345@outlook.jp">Support</a>
-        <a href="https://github.com/jcm2bd9rn5-cyber/strive-lp">GitHub</a>
-      </nav>
-      <span>© 2026 STRIVE</span>
-    </div>
-    <p class="store-trademarks container">Apple、Appleのロゴ、App Storeは、米国およびその他の国で登録されたApple Inc.の商標です。Google PlayおよびGoogle PlayのロゴはGoogle LLCの商標です。</p>
-  </footer>
-<script src="premium-motion.js" defer></script>
-</body>
-</html>
+  <style>
+:root{color-scheme:dark;--bg:#0a0a0b;--panel:#121214;--ink:#f5f2ed;--muted:#a7a3a2;--accent:#ff4b42;--line:#ffffff20;--display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--sans:"Noto Sans JP",system-ui,sans-serif;--mono:"Space Grotesk",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}img{display:block;max-width:100%;height:auto}h1,h2,h3,p{margin:0}::selection{background:var(--accent);color:#080808}:focus-visible{outline:2px solid var(--accent);outline-offset:5px}.wrap{width:min(1240px,calc(100% - 96px));margin:auto}.eyebrow{font:600 11px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:7px;height:7px;background:var(--accent);border-radius:50%;box-shadow:0 0 15px #ff4b4280}.logo{font:italic 900 35px/.8 var(--display);letter-spacing:-.025em;white-space:nowrap}.logo span,.accent{color:var(--accent)}.skip{position:fixed;top:8px;left:8px;z-index:100;background:white;color:black;padding:12px;transform:translateY(-180%)}.skip:focus{transform:none}.header{position:sticky;top:0;z-index:20;background:#0a0a0be8;backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:30px}.navlinks{display:flex;gap:28px;color:var(--muted);font-size:12px;font-weight:600}.navlinks a:hover{color:white}.pill{display:inline-flex;align-items:center;justify-content:center;gap:22px;padding:13px 20px;background:var(--ink);color:#0a0a0b;border-radius:3px;font-weight:800;font-size:12px;transition:background .2s,transform .2s}.pill:hover{background:var(--accent);transform:translateY(-2px)}.hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line)}.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#0a0a0b 0%,#0a0a0bed 35%,#0a0a0b30 100%),url('assets/generated-atmosphere.webp') center 45%/cover}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 76% 46%,#de392f35,transparent 56%),linear-gradient(0deg,#0a0a0b,transparent 25%);pointer-events:none}.hero-grid{display:grid;grid-template-columns:1.04fr 1fr;min-height:700px;align-items:center;gap:32px;padding-block:64px 48px}.hero-copy{position:relative;z-index:2}.hero h1{font:italic 900 clamp(86px,11vw,170px)/.75 var(--display);letter-spacing:-.035em;margin:28px 0 30px}.hero h1 span{display:block;color:var(--accent)}.jp-head{font-weight:900;font-size:clamp(24px,3.2vw,44px);line-height:1.45;letter-spacing:-.065em}.intro{max-width:420px;font-size:14px;line-height:2.05;color:#c3bfbd;margin-top:18px}.stores{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px}.stores a{display:flex;align-items:center;min-height:48px;transition:transform .2s}.stores a:hover{transform:translateY(-3px)}.stores a:first-child img{width:142px}.stores a:nth-child(2) img{width:160px}.meta{font:500 10px/1.5 var(--mono);color:var(--muted);letter-spacing:.1em;margin-top:14px}.stage{position:relative;height:610px;display:grid;place-items:center;isolation:isolate}.stage:before{content:"";position:absolute;width:90%;aspect-ratio:1;border:1px solid #ff4b4230;border-radius:50%;z-index:-1;box-shadow:0 0 90px #ff4b4215,inset 0 0 80px #ff4b4210}.stage:after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,transparent 0 47px,#ffffff08 47px 48px),repeating-linear-gradient(90deg,transparent 0 47px,#ffffff08 47px 48px);mask-image:radial-gradient(ellipse,#000,transparent 70%)}.phone{padding:6px;background:#1d1d20;border:1px solid #858087;border-radius:34px;box-shadow:0 28px 70px #000b,inset 0 0 0 2px #08080a;overflow:hidden}.phone img{width:100%;border-radius:27px;aspect-ratio:1179/2556;object-fit:cover}.hero-phone{width:min(51%,264px);transform:rotate(-6deg);position:relative;z-index:2}.back-phone{width:min(43%,222px);position:absolute;right:4%;top:15%;transform:rotate(12deg);filter:brightness(.77);z-index:1}.callout{position:absolute;z-index:3;background:#141416ec;backdrop-filter:blur(12px);border:1px solid #ffffff29;padding:13px 17px;border-radius:10px;box-shadow:0 12px 34px #0007;min-width:130px}.callout small{display:block;color:#b7b2b1;font:500 10px var(--mono);letter-spacing:.08em}.callout strong{display:block;font:700 28px/1.1 var(--mono);margin-top:5px}.callout.one{left:0;top:25%}.callout.two{right:0;bottom:18%}.callout.two strong{font-size:19px;color:var(--accent)}.stage-caption{position:absolute;bottom:1%;left:0;right:0;display:flex;justify-content:space-between;color:#aaa;font:500 10px var(--mono);letter-spacing:.12em}.proof{border-bottom:1px solid var(--line);background:#111113}.proof-grid{display:grid;grid-template-columns:repeat(3,1fr)}.proof-item{padding:23px 28px;border-right:1px solid var(--line);display:flex;align-items:center;gap:18px}.proof-item:first-child{padding-left:0}.proof-item:last-child{border:0}.proof-item strong{font:italic 800 clamp(30px,3.5vw,46px)/1 var(--display);white-space:nowrap}.proof-item span{font-size:11px;line-height:1.7;color:var(--muted)}.section{padding:104px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:36px}.section h2{font-weight:900;letter-spacing:-.065em;font-size:clamp(30px,4.6vw,63px);line-height:1.27;margin-top:14px}.section-desc{max-width:360px;font-size:14px;line-height:1.9;color:var(--muted)}.showcase{display:grid;grid-template-columns:.9fr 1.1fr;min-height:605px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}.feature-tabs{padding:28px;display:flex;flex-direction:column;justify-content:center;gap:12px}.feature-tab{text-align:left;display:grid;grid-template-columns:45px 1fr;gap:12px;padding:22px 17px;background:transparent;border:1px solid transparent;border-radius:8px;cursor:pointer;transition:background .25s,border .25s}.feature-tab[aria-pressed=true]{background:#1c1c1e;border-color:#ffffff24}.feature-tab:hover{background:#1c1c1e}.num{font:700 13px var(--mono);color:var(--accent);padding-top:5px}.feature-tab strong{display:block;font-size:21px;font-weight:800;letter-spacing:-.045em}.feature-tab p{margin-top:10px;color:var(--muted);font-size:13px;line-height:1.85}.feature-stage{position:relative;display:grid;place-items:center;min-height:600px;background:radial-gradient(ellipse at 55% 44%,#77302860,#151416 65%);overflow:hidden;border-left:1px solid var(--line)}.feature-stage:before{content:"";position:absolute;width:75%;aspect-ratio:1;border:1px solid #ff4b423b;border-radius:50%;box-shadow:0 0 60px #ff4b4210}.feature-stage .phone{width:244px;z-index:1;transition:opacity .2s,transform .25s}.feature-stage .phone.changing{opacity:0;transform:translateY(10px)}.feature-stage .tag{position:absolute;top:24px;left:24px;font:600 11px var(--mono);letter-spacing:.14em;color:var(--muted)}.feature-stage .screen-label{position:absolute;right:24px;bottom:24px;font:600 10px var(--mono);letter-spacing:.12em;color:#b7b3b1}.bento{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.tile{padding:27px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#171719,#101012);min-height:220px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.tile:first-child{grid-column:span 2;background:radial-gradient(ellipse at 85% 10%,#74252166,transparent 60%),#141416;min-height:280px}.tile h3{font-size:23px;letter-spacing:-.05em}.tile p{font-size:13px;line-height:1.9;color:var(--muted);margin-top:8px}.tile .symbol{font:italic 800 58px/.85 var(--display);color:var(--accent);letter-spacing:-.02em}.bars{height:80px;display:flex;gap:6px;align-items:end;max-width:370px;margin:15px 0}.bars i{display:block;flex:1;background:#ff4b4250;border-radius:3px 3px 0 0;height:var(--h)}.bars i:last-child{background:var(--accent)}.statement{position:relative;overflow:hidden;background:#111112;isolation:isolate}.statement:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b0b0bef,#0b0b0b70),url('assets/slide-background.webp') center/cover}.statement-inner{padding-block:90px;max-width:800px}.statement h2{font:italic 900 clamp(68px,12vw,155px)/.76 var(--display);letter-spacing:-.035em;margin:24px 0}.statement h2 span{color:var(--accent)}.statement h3{font-size:clamp(23px,3vw,38px);font-weight:900;letter-spacing:-.04em}.statement p{max-width:550px;color:#ccc;font-size:14px;line-height:2;margin-top:20px}.faq-grid{display:grid;grid-template-columns:.6fr 1fr;gap:70px}.faq details{border-bottom:1px solid var(--line);padding:19px 0}.faq summary{font-size:15px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";font:500 22px var(--mono);color:var(--accent)}.faq details[open] summary:after{content:"−"}.faq details p{color:var(--muted);font-size:13px;line-height:1.9;padding-top:12px}.final-cta{padding:100px 0 90px;text-align:center;background:radial-gradient(ellipse at 50% 110%,#a92e224d,transparent 70%);border-bottom:1px solid var(--line)}.final-cta .eyebrow,.final-cta .stores{justify-content:center}.final-cta h2{font:italic 900 clamp(75px,13vw,150px)/.8 var(--display);letter-spacing:-.03em;margin:22px 0}.final-cta .jp-head{font-size:clamp(23px,3.5vw,37px)}.footer{padding:36px 0 30px}.footer-top{display:flex;align-items:center;justify-content:space-between;gap:28px}.footer-links{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.footer-bottom{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:26px;padding-top:20px;gap:20px;font:500 10px/1.8 var(--mono);color:var(--muted)}.progress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:30;background:var(--accent);transform-origin:left;transform:scaleX(0);pointer-events:none}
+@media(max-width:1000px){.wrap{width:calc(100% - 56px)}.hero-grid{gap:16px;min-height:620px}.stage{height:530px}.callout strong{font-size:23px}.hero-phone{width:54%}.back-phone{right:0}.proof-item{gap:11px;padding:20px 15px}.showcase{min-height:540px}.feature-stage{min-height:540px}.feature-stage .phone{width:215px}.feature-tabs{padding:17px}.section{padding:80px 0}.tile{padding:20px}}
+@media(max-width:720px){.wrap{width:calc(100% - 36px)}.nav{height:62px;gap:12px}.logo{font-size:31px}.navlinks{display:none}.pill{font-size:11px;padding:11px 13px;gap:13px}.hero-grid{grid-template-columns:1fr;min-height:auto;padding-block:52px 22px;gap:5px}.hero:before{background:linear-gradient(180deg,#0a0a0bf0 5%,#0a0a0b88 65%,#0a0a0b),url('assets/generated-atmosphere.webp') 70% center/cover}.hero h1{font-size:clamp(86px,19vw,130px);margin:22px 0 23px}.jp-head{font-size:clamp(22px,6.5vw,35px)}.intro{font-size:13px;margin-top:13px}.stores{margin-top:18px;gap:6px}.stores a:first-child img{width:128px}.stores a:nth-child(2) img{width:143px}.meta{font-size:9px;margin-top:6px}.stage{height:clamp(365px,110vw,495px);margin-top:12px}.hero-phone{width:49%;max-width:220px}.back-phone{width:43%;max-width:190px;right:8%;top:11%}.phone{border-radius:25px;padding:4px}.phone img{border-radius:20px}.callout{padding:10px;min-width:102px;border-radius:8px}.callout small{font-size:9px}.callout strong{font-size:21px}.callout.two strong{font-size:15px}.callout.one{top:24%;left:0}.callout.two{bottom:18%;right:0}.stage-caption{font-size:9px;bottom:1%}.proof-grid{grid-template-columns:repeat(3,1fr)}.proof-item{padding:15px 9px;display:block}.proof-item strong{font-size:29px}.proof-item span{display:block;font-size:9px;margin-top:5px}.section{padding:62px 0}.section-head{display:block;margin-bottom:24px}.section h2{font-size:clamp(29px,8vw,42px)}.section-desc{margin-top:15px;font-size:13px}.showcase{grid-template-columns:1fr;min-height:auto}.feature-stage{grid-row:1;min-height:455px;border-left:none;border-bottom:1px solid var(--line)}.feature-stage .phone{width:185px}.feature-stage .tag{top:15px;left:15px;font-size:9px}.feature-stage .screen-label{right:15px;bottom:15px;font-size:9px}.feature-tabs{padding:10px;gap:3px}.feature-tab{grid-template-columns:28px 1fr;padding:14px 12px;gap:7px}.feature-tab strong{font-size:17px}.feature-tab p{font-size:12px;margin-top:6px}.bento{grid-template-columns:1fr 1fr;gap:8px}.tile:first-child{min-height:220px}.tile{padding:15px;min-height:185px}.tile h3{font-size:17px}.tile p{font-size:11px}.tile .symbol{font-size:45px}.statement-inner{padding-block:65px}.statement h2{font-size:clamp(66px,17vw,100px)}.statement p{font-size:13px}.faq-grid{grid-template-columns:1fr;gap:15px}.faq summary{font-size:14px}.final-cta{padding:70px 0}.final-cta h2{font-size:clamp(69px,17vw,110px)}.footer-top,.footer-bottom{flex-direction:column;align-items:flex-start;gap:16px}.footer-links{gap:15px}.footer{padding:28px 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head><body>
+<a class="skip" href="#main">本文へ移動</a><div class="progress" aria-hidden="true"></div>
+<header class="header"><div class="wrap nav"><a class="logo" href="#top" aria-label="Strive トップ">STRIVE<span>.</span></a><nav class="navlinks" aria-label="メインナビゲーション"><a href="#features">機能</a><a href="#philosophy">コンセプト</a><a href="#faq">よくある質問</a></nav><a class="pill" href="#download">無料で始める <span aria-hidden="true">↗</span></a></div></header>
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-title"><div class="wrap hero-grid"><div class="hero-copy"><p class="eyebrow">WORKOUT TRACKER / iOS &amp; ANDROID</p><h1 id="hero-title">BEAT<span>YESTERDAY.</span></h1><p class="jp-head">負けたくない。<br>だから、また行く。</p><p class="intro">前回の自分を知り、今日の記録を残し、仲間と競う。<br>次の一回を、もっと強くする筋トレ記録アプリ。</p><div class="stores"><a href="https://apps.apple.com/jp/app/strive/id6770878590" aria-label="App StoreでStriveを入手"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" width="160" height="48" alt="Download on the App Store"></a><a href="https://play.google.com/store/apps/details?id=com.shogodev.strive" aria-label="Google PlayでStriveを入手"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/ja_badge_web_generic.png" width="180" height="62" alt="Google Playで手に入れよう"></a></div><p class="meta">無料ダウンロード ・ アプリ内課金あり</p></div>
+<div class="stage"><div class="phone back-phone"><img src="assets/analytics.webp" width="1179" height="2556" alt="Striveの成長分析画面"></div><div class="phone hero-phone"><img src="assets/record.webp" width="1179" height="2556" alt="Striveのセット記録画面" fetchpriority="high"></div><div class="callout one"><small>LAST SESSION</small><strong>前回記録</strong></div><div class="callout two"><small>PERSONAL RECORD</small><strong>↗ 自己ベスト</strong></div><div class="stage-caption"><span>ACTUAL APP SCREENS</span><span>01 / THE NEXT REP</span></div></div></div></section>
+<section class="proof" aria-label="Striveの実績と対応環境"><div class="wrap proof-grid"><div class="proof-item"><strong>1,600<span class="accent" style="display:inline;font:inherit">+</span></strong><span>累計ダウンロード<br>2026年11月時点</span></div><div class="proof-item"><strong>FINALIST</strong><span>技育展 2026<br>決勝出場</span></div><div class="proof-item"><strong>2 OS</strong><span>iOS / Android<br>両ストアで公開</span></div></div></section>
+<section id="features" class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">01 / THE EXPERIENCE</p><h2>記録を、<br>次の<span class="accent">強さ</span>に。</h2></div><p class="section-desc">トレーニング中の操作を減らし、積み上げた努力を見える形に。3つの体験が、継続を支える。</p></div>
+<div class="showcase"><div class="feature-tabs" role="group" aria-label="機能のプレビューを切り替える"><button type="button" class="feature-tab" data-image="record" data-caption="WORKOUT LOG" data-alt="Striveのセット記録画面" aria-pressed="true"><span class="num">01</span><span><strong>迷わず、記録する。</strong><p>前回の重量・回数をすぐ確認。セットを記録して、インターバルタイマーで次の一回へ。</p></span></button><button type="button" class="feature-tab" data-image="analytics" data-caption="GROWTH ANALYTICS" data-alt="Striveの成長分析画面" aria-pressed="false"><span class="num">02</span><span><strong>成長を、見逃さない。</strong><p>自己ベスト、BIG3、月間ボリューム。積み重ねた努力を数字で実感する。</p></span></button><button type="button" class="feature-tab" data-image="battle" data-caption="FRIEND RANKING" data-alt="Striveのバトル・ランキング画面" aria-pressed="false"><span class="num">03</span><span><strong>仲間が、ライバルになる。</strong><p>フレンドランキングで競い合う。自分だけでは気づけなかった次の目標が見つかる。</p></span></button></div><div class="feature-stage"><span class="tag">STRIVE / INTERFACE</span><div class="phone" id="feature-phone"><img id="feature-img" src="assets/record.webp" width="1179" height="2556" alt="Striveのセット記録画面" loading="lazy"></div><span class="screen-label" id="feature-label" aria-live="polite">WORKOUT LOG</span></div></div></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">02 / BUILT FOR LIFTERS</p><h2>必要な機能だけ。<br>妥協は、しない。</h2></div><p class="section-desc">トレーニングを支える、毎日使いたくなる機能。</p></div><div class="bento">
+<article class="tile"><div><p class="eyebrow">PROGRESS</p><div class="bars" aria-hidden="true"><i style="--h:22%"></i><i style="--h:35%"></i><i style="--h:31%"></i><i style="--h:52%"></i><i style="--h:45%"></i><i style="--h:70%"></i><i style="--h:65%"></i><i style="--h:88%"></i><i style="--h:100%"></i></div></div><div><h3>自分史上最高を、更新する。</h3><p>自己ベストの自動記録と成長分析。過去の自分との比較を、次の目標につなげる。</p></div></article>
+<article class="tile"><div class="symbol" aria-hidden="true">02:00</div><div><h3>休憩タイマー</h3><p>インターバルを管理して、トレーニングのリズムを保つ。</p></div></article>
+<article class="tile"><div class="symbol" aria-hidden="true">01→02</div><div><h3>前回記録の表示</h3><p>何kgを何回挙げたか、もう思い出さなくていい。</p></div></article>
+<article class="tile"><div class="symbol" aria-hidden="true">LOG.</div><div><h3>トレーニング履歴</h3><p>過去のセッションを振り返り、積み上げを把握する。</p></div></article>
+<article class="tile"><div class="symbol" aria-hidden="true">VS.</div><div><h3>フレンドランキング</h3><p>仲間の成長が、次にジムへ向かう理由になる。</p></div></article></div></div></section>
+<section class="statement" id="philosophy"><div class="wrap"><div class="statement-inner"><p class="eyebrow">03 / THE STRIVE MINDSET</p><h2>ONE MORE<span> REP.</span></h2><h3>継続は、気合いだけじゃない。</h3><p>昨日の自分を超えたい。仲間に負けたくない。Striveは、トレーニングを続ける一人のリフターが、その気持ちを次の行動につなげるために作ったアプリです。</p></div></div></section>
+<section class="section faq" id="faq"><div class="wrap faq-grid"><div><p class="eyebrow">04 / FAQ</p><h2>よくある質問</h2></div><div><details><summary>無料で使えますか？</summary><p>Striveは無料でダウンロードできます。アプリ内課金があり、有料機能の詳細はアプリ内で確認できます。</p></details><details><summary>iPhoneとAndroidに対応していますか？</summary><p>はい。App StoreとGoogle Playで公開しています。対応OSの詳細は各ストアをご確認ください。</p></details><details><summary>筋トレ初心者でも使えますか？</summary><p>はい。重量や回数の記録から始められます。過去の記録や自己ベストを確認しながら、自分のペースで継続できます。</p></details><details><summary>問い合わせはどこからできますか？</summary><p><a href="mailto:shougo.12345@outlook.jp" style="text-decoration:underline">サポート窓口</a>までご連絡ください。</p></details></div></div></section>
+<section id="download" class="final-cta"><div class="wrap"><p class="eyebrow">YOUR NEXT REP STARTS HERE</p><h2>GET <span class="accent">STRIVE.</span></h2><p class="jp-head">昨日の自分を、超えろ。</p><div class="stores"><a href="https://apps.apple.com/jp/app/strive/id6770878590" aria-label="App StoreでStriveを入手"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" width="160" height="48" alt="Download on the App Store"></a><a href="https://play.google.com/store/apps/details?id=com.shogodev.strive" aria-label="Google PlayでStriveを入手"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/ja_badge_web_generic.png" width="180" height="62" alt="Google Playで手に入れよう"></a></div><p class="meta">iOS &amp; ANDROID / 無料ダウンロード</p></div></section></main>
+<footer class="footer"><div class="wrap"><div class="footer-top"><a class="logo" href="#top" aria-label="ページトップ">STRIVE<span>.</span></a><nav class="footer-links" aria-label="フッターナビゲーション"><a href="https://apps.apple.com/jp/app/strive/id6770878590">App Store</a><a href="https://play.google.com/store/apps/details?id=com.shogodev.strive">Google Play</a><a href="https://jcm2bd9rn5-cyber.github.io/strive-legal/">プライバシーポリシー</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">利用規約</a><a href="mailto:shougo.12345@outlook.jp">お問い合わせ</a></nav></div><div class="footer-bottom"><span>© 2026 STRIVE. BUILT FOR THE NEXT REP.</span><span>Apple、App Store、Google Playは各社の商標です。</span></div></div></footer>
+<script>
+(()=>{const tabs=[...document.querySelectorAll('.feature-tab')],phone=document.querySelector('#feature-phone'),img=document.querySelector('#feature-img'),label=document.querySelector('#feature-label');let request=0;tabs.forEach(tab=>tab.addEventListener('click',()=>{if(tab.getAttribute('aria-pressed')==='true')return;const token=++request;const next=new Image();next.onload=()=>{if(token!==request)return;tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===tab)));img.src=next.src;img.alt=tab.dataset.alt;label.textContent=tab.dataset.caption;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)phone.animate([{opacity:.4,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});};next.src='assets/'+tab.dataset.image+'.webp';}));const bar=document.querySelector('.progress');let ticking=false;const paint=()=>{const total=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+Math.max(0,Math.min(1,total>0?scrollY/total:0))+')';ticking=false;};addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(paint)}},{passive:true});addEventListener('resize',paint);paint();})();
+</script></body></html>
