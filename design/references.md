@@ -1,0 +1,29 @@
+# Research and adoption record
+
+Reviewed 2026-12-02.
+
+## Existing Strive
+
+- Live: https://strive-lp-xi.vercel.app/ . Existing source `main` had real HOME/LOG/DATA/BATTLE screens, correct store/legal links, a three-step journey, editorial copy, and several accumulated CSS overrides. Retained the screens, proposition, canonical/OG image, app IDs and footer destinations.
+- Previous branch `redesign/strive-performance-lp`, PR https://github.com/jcm2bd9rn5-cyber/strive-lp/pull/7 : inspected original source and PR description. Retained direct download access and concise performance positioning; replaced the three-button screenshot switcher and feature bento with continuous six-scene camera motion.
+
+## Specified design services
+
+| Source         | Inspected                                                                                                                                                                                                                                | Decision                                                                                                                                                                                                                                                                                             |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Scrolltide     | https://www.scrolltide.co/templates ; https://www.scrolltide.co/components ; https://www.scrolltide.co/free ; https://www.scrolltide.co/mcp ; https://www.scrolltide.co/templates/selene                                                 | Official SELENE source actually downloaded. Adapted scroll engine, pinned layers and SVG path animation. Lunar media not used. Components collection is Yearly/Lifetime; MCP endpoint `https://www.scrolltide.co/api/mcp` also requires Yearly/Lifetime OAuth. Source download made MCP unnecessary. |
+| Scroll Shaders | https://scrollshaders.com/components ; https://scrollshaders.com/stills ; https://scrollshaders.com/components/cards-borders/ember-frame ; https://scrollshaders.com/components/buttons/ember-button ; https://scrollshaders.com/license | Official UI showed Part of Pro. A preview is not a license. No purchase; actual Apache-licensed Paper Shaders used instead.                                                                                                                                                                          |
+| uberdesigner   | https://uberdesigner.ai/library?kind=ui ; https://uberdesigner.ai/t/spotlight-tabs ; https://uberdesigner.ai/mcp ; https://uberdesigner.ai/license                                                                                       | Official page offers a Vite/React ZIP but free use is personal only. MCP `https://uberdesigner.ai/api/mcp` requires OAuth and does not expand commercial rights. No commercial source acquired; NumberFlow is the actual MIT alternative.                                                            |
+| Refero Styles  | https://styles.refero.design/ ; WHOOP https://styles.refero.design/style/05053a60-1964-4154-9d58-ebdf6352ed3a ; Apple hardware https://styles.refero.design/style/40be36d7-7fe6-4451-9f2d-7ceccfd43be8                                   | Downloaded WHOOP Extended DESIGN.md with official export. Adopted high contrast, precise typography, readable narrative rhythm and restraint. Adaptation is documented in DESIGN.md. Apple hardware detail page reinforced the single-product dark-stage approach.                                   |
+| CTA Gallery    | https://cta.gallery/ ; https://www.cta.gallery/cta/detach                                                                                                                                                                                | Download-focused CTA positioning: a specific benefit followed immediately by the app destination. Clear paired store choices in hero and closing CTA. Research only.                                                                                                                                 |
+| Footer Design  | https://www.footer.design/ ; Typographic / Dark / Large Type categories                                                                                                                                                                  | Brand signature, grouped utility links, restrained fine print and a return-to-top affordance. Research only; no copied demo source.                                                                                                                                                                  |
+
+## Additional real distributions
+
+- https://github.com/paper-design/shaders — zero-dependency WebGL2 renderer and GLSL, Apache-2.0. Used Smoke Ring and Pulsing Border, not approximations of Ember-branded assets.
+- https://number-flow.barvian.me/ — MIT rolling-number component, installed from npm.
+- https://github.com/darkroomengineering/lenis — already the SELENE scroll engine dependency; retained for fine-pointer scrolling only.
+
+## Visual verification
+
+Browser inspection used actual desktop and mobile rendered pages, then repeatable Chromium screenshots and tests. Screenshots in the handoff are of the Strive implementation, not supplier marketing footage. Sample analytics/ranking data are visibly marked. Supplied download count and award are attributed to the implementation brief, not independently certified.
