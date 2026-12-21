@@ -1,5 +1,19 @@
 # Third-party code and materials
 
+## Current redesign
+
+The hero uses a generated campaign background (strength.webp) and existing Strive captures. The social preview (strive-og.jpg) is a render of this page. Brand assets and app screenshots retain their existing ownership. The Japanese copy, interactions, graph rendering, and layout were rebuilt for Strive. This build uses native scrolling. Scrolltide motion components and Lenis are no longer shipped. The following files document additional dependencies.
+
+- Anton, SIL OFL 1.1, licenses/Anton-OFL.txt
+- Lucide React, ISC and MIT, licenses/Lucide-ISC-MIT.txt
+- qrcode.react, ISC, licenses/QR-ISC.txt
+- Lucian UX/UI Prompt [#424 FAQ accordion](https://lucianlabs.dev/uxui-prompt/#424), copyright 2026 Seokwoooo, MIT, licenses/Lucian-MIT.txt. Adapted for React, Japanese copy, responsive sizing and the Strive theme.
+- React, MIT, licenses/React-MIT.txt
+
+The current version retains Barlow Condensed, NumberFlow and Paper Shaders SmokeRing. The following historical record covers earlier versions and includes materials removed from the runtime.
+
+## Previous releases
+
 This is the Strive end-product website, not a redistributable template library. See `design/components.md` for precise provenance, version, usage and changes.
 
 | Material                                                          | Owner / license                                                                       | Retained terms                                                                                           |

@@ -1,211 +1,173 @@
 import { chromium, expect } from "@playwright/test";
 import assert from "node:assert/strict";
-import { writeFile, mkdir } from "node:fs/promises";
-const out =
-  process.env.OUTPUT_DIR ||
-  new URL("../test-results/", import.meta.url).pathname;
+import { mkdir, writeFile } from "node:fs/promises";
 const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
-await mkdir(out, { recursive: true });
+const output = process.env.OUTPUT_DIR || "test-results";
+await mkdir(output, { recursive: true });
 const browser = await chromium.launch({
-  headless: true,
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
 });
-const results = [];
-for (const [name, width, height] of [
-  ["desktop", 1440, 900],
-  ["tablet", 1024, 768],
-  ["mobile", 390, 844],
-  ["small-mobile", 375, 667],
-  ["narrow-mobile", 320, 568],
-]) {
-  const page = await browser.newPage({
-    viewport: { width, height },
-    deviceScaleFactor: 1,
-  });
-  const errors = [];
-  page.on("pageerror", (e) => errors.push(e.message));
-  page.on("response", (r) => {
-    if (r.url().startsWith(base) && r.status() >= 400)
-      errors.push(`HTTP ${r.status()}: ${r.url()}`);
-  });
-  const response = await page.goto(base, { waitUntil: "networkidle" });
-  assert.equal(response.status(), 200);
-  await page.evaluate(() => document.fonts.ready);
-  assert.equal(await page.locator("h1").count(), 1);
-  assert(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= innerWidth,
-    ),
-  );
-  const stores = page.locator(".hero .stores a");
-  assert.equal(await stores.count(), 2);
-  const urls = await stores.evaluateAll((es) => es.map((e) => e.href));
-  assert(urls[0].includes("id6770878590"));
-  assert(urls[1].includes("com.shogodev.strive"));
-  const initialBounds = await stores.first().boundingBox();
-  if (name === "desktop") {
-    const shader = page.locator(".hero [data-paper-shader]");
-    await shader.waitFor({ state: "attached" });
-    const before = await shader.evaluate((e) =>
-      e.paperShaderMount.getCurrentFrame(),
-    );
-    await page.waitForTimeout(100);
-    const after = await shader.evaluate((e) =>
-      e.paperShaderMount.getCurrentFrame(),
-    );
-    assert(after > before, "Actual WebGL shader frame advances");
-  }
-  if (name === "desktop" || name === "mobile")
-    await page.screenshot({ path: `${out}/${name}-hero.png` });
-  await page.evaluate(() => {
-    const el = document.getElementById("experience");
-    scrollTo({ top: el.offsetTop + 20, behavior: "instant" });
-  });
-  await page.waitForTimeout(150);
-  for (let i = 0; i < 6; i++) {
-    const button = page.locator(".feature-tabs button").nth(i);
-    await button.click();
-    await expect(button).toHaveAttribute("aria-pressed", "true", {
-      timeout: 3000,
+const checks = [];
+const sizes = [
+  [1440, 900],
+  [1280, 720],
+  [1024, 768],
+  [768, 1024],
+  [390, 844],
+  [375, 667],
+  [320, 568],
+];
+try {
+  for (const [width, height] of sizes) {
+    const mobile = width <= 800;
+    const page = await browser.newPage({
+      viewport: { width, height },
+      deviceScaleFactor: width === 390 || width === 1440 ? 2 : 1,
+      hasTouch: mobile,
+      colorScheme: "light",
     });
-    const state = await page.evaluate(() => ({
-      width: document.documentElement.scrollWidth,
-      inner: innerWidth,
-    }));
-    assert(state.width <= state.inner);
-  }
-  if (name === "desktop" || name === "mobile") {
-    await page.locator(".feature-tabs button").nth(1).click();
-    await page.waitForTimeout(750);
-    await page.screenshot({ path: `${out}/${name}-product.png` });
-  }
-  await page.evaluate(() =>
-    scrollTo({
-      top: document.getElementById("growth").offsetTop + 100,
-      behavior: "instant",
-    }),
-  );
-  for (let i = 0; i < 6; i++) {
-    const button = page.locator(".metric-tabs button").nth(i);
-    await button.click();
-    assert.equal(await button.getAttribute("aria-pressed"), "true");
-  }
-  const slider = page.getByRole("slider", { name: "表示する週" });
-  await slider.fill("3");
-  assert.equal(await slider.inputValue(), "3");
-  await expect
-    .poll(async () =>
-      (await page.locator(".metric-value").ariaSnapshot()).replace(/\s/g, ""),
-    )
-    .toContain("265");
-  if (name === "desktop") {
-    await page.screenshot({ path: `${out}/${name}-analytics.png` });
-  }
-  await page.evaluate(() =>
-    scrollTo({
-      top: document.getElementById("battle").offsetTop + 80,
-      behavior: "instant",
-    }),
-  );
-  await page.getByRole("button", { name: "自己ベストを更新してみる" }).click();
-  await page
-    .getByRole("status")
-    .getByText("NEW PERSONAL BEST", { exact: true })
-    .waitFor();
-  assert(
-    (await page.locator(".ranking-list .you .rank").textContent()) === "1",
-  );
-  if (name === "desktop" || name === "mobile")
-    await page.screenshot({ path: `${out}/${name}-ranking.png` });
-  const pause = page.locator(".motion-toggle");
-  await pause.click();
-  assert.equal(await pause.getAttribute("aria-pressed"), "true");
-  await page.evaluate(() =>
-    scrollTo({
-      top: document.getElementById("download").offsetTop,
-      behavior: "instant",
-    }),
-  );
-  assert(await page.locator(".download .stores a").first().isVisible());
-  await page.locator(".download .stores a").first().focus();
-  assert(
-    await page
-      .locator(".download .stores a")
-      .first()
-      .evaluate((el) => el === document.activeElement),
-  );
-  if (name === "desktop")
-    await page.screenshot({ path: `${out}/${name}-cta.png` });
-  assert.deepEqual(errors, [], `${name}: browser errors`);
-  results.push({
-    name,
-    width,
-    height,
-    status: "passed",
-    heroStoreButtonBottom: Math.round(initialBounds.y + initialBounds.height),
-    heroStoreVisibleInFirstViewport:
-      initialBounds.y + initialBounds.height <= height,
-    checks: [
-      "HTTP 200",
-      "one H1",
-      "no horizontal overflow",
-      "store URLs",
-      "six scroll scenes",
-      "six chart metrics",
-      "keyboard range input",
-      "PR update / ranking reorder",
-      "motion pause",
-      "keyboard CTA focus",
-      "no page errors",
-    ],
-  });
-  await page.close();
-}
-for (const mode of ["reduced-motion", "no-webgl", "no-javascript"]) {
-  const context = await browser.newContext({
-    viewport: { width: 390, height: 844 },
-    reducedMotion: mode === "reduced-motion" ? "reduce" : "no-preference",
-    javaScriptEnabled: mode !== "no-javascript",
-  });
-  if (mode === "no-webgl")
-    await context.addInitScript(() => {
-      const get = HTMLCanvasElement.prototype.getContext;
-      HTMLCanvasElement.prototype.getContext = function (type, ...args) {
-        if (type === "webgl" || type === "webgl2") return null;
-        return get.apply(this, [type, ...args]);
-      };
+    page.setDefaultTimeout(4000);
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (msg) => {
+      if (msg.type() === "error") errors.push(msg.text().slice(0, 240));
     });
-  const page = await context.newPage();
-  const errors = [];
-  page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto(base, { waitUntil: "networkidle" });
-  assert(await page.locator("h1").isVisible());
-  assert(await page.locator(".hero .stores a").first().isVisible());
-  if (mode === "reduced-motion") {
-    assert.equal(
-      await page
-        .locator(".hero h1")
-        .evaluate((e) => getComputedStyle(e).animationName),
-      "none",
-    );
-  }
-  if (mode === "no-webgl") {
-    assert.equal(await page.locator(".shader-scene canvas").count(), 0);
-  }
-  if (mode === "no-javascript") {
-    assert.equal(await page.locator(".feature-copy:visible").count(), 6);
+    page.on("response", (r) => {
+      if (r.status() >= 400) errors.push(r.url());
+    });
+    await page.goto(base, { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    const get = (sel) => page.locator(sel);
+    assert.equal(await get("h1").count(), 1);
     assert(
-      (await page.locator(".proof-number").textContent()).includes("1,600"),
+      await page.evaluate(
+        () => document.documentElement.scrollWidth === innerWidth,
+      ),
     );
+    const stores = get(".hero .stores a");
+    assert.equal(await stores.count(), 2);
+    const links = await stores.evaluateAll((els) => els.map((e) => e.href));
+    assert(
+      links[0].endsWith("id6770878590") &&
+        links[1].endsWith("com.shogodev.strive"),
+    );
+    assert.deepEqual(
+      links,
+      await get(".download .stores a").evaluateAll((els) =>
+        els.map((e) => e.href),
+      ),
+    );
+    const bounds = await stores.last().boundingBox();
+    assert(bounds.y + bounds.height <= height, "Both stores must be visible");
+    if (width === 1440 || width === 390) {
+      await page.screenshot({ path: output + "/" + width + ".png" });
+      await page.screenshot({
+        path: output + "/" + width + "-full.png",
+        fullPage: true,
+      });
+    }
+    console.log("hero", width, errors);
+    await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+    if (mobile) {
+      await get(".menu").click();
+      await expect(get("#mobile")).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(get(".menu")).toBeFocused();
+    } else {
+      await get(".cta").click();
+      await expect(get(".install")).toBeVisible();
+      assert.equal(await get(".install .qr a>svg").count(), 2);
+      if (width === 1440)
+        await get(".install").screenshot({ path: output + "/install.png" });
+      await page.keyboard.press("Escape");
+      await expect(get(".cta")).toBeFocused();
+    }
+    await get(".zoom").click();
+    await expect(get(".viewer")).toBeVisible();
+    await page.keyboard.press("ArrowRight");
+    await expect(get(".viewer img")).toHaveAttribute("alt", /トレーニング記録/);
+    await page.keyboard.press("Escape");
+    for (const name of ["成長分析", "フレンドランキング", "ホーム"]) {
+      await get(".switcher button").last().click();
+      await expect(get(".phone img")).toHaveAttribute("alt", new RegExp(name));
+      await get(".phone img").evaluate((img) => img.decode());
+    }
+    await page.getByRole("button", { name: "＋1回" }).click();
+    await get(".demo .action").click();
+    await expect(get(".feedback")).toContainText("+60 kg");
+    await expect(get(".rest strong")).toHaveText(/01:[23][0-9]/);
+    await get(".rest button").click();
+    await expect(get(".rest")).toHaveCount(0);
+    await get(".demo .footnote button").click();
+    await expect(get(".feedback")).toHaveCount(0);
+    for (let i = 0; i < 6; i++) {
+      const el = get(".metric-tabs button").nth(i);
+      await el.click();
+      await expect(el).toHaveAttribute("aria-pressed", "true");
+      assert(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth === innerWidth,
+        ),
+      );
+    }
+    const slider = get(".chart input");
+    await slider.fill("3");
+    await expect(slider).toHaveAttribute("aria-valuetext", /265/);
+    await get(".pr-button").click();
+    await expect(get(".you .rank")).toHaveText("1");
+    await get(".pr-button").click();
+    await expect(get(".you .rank")).toHaveText("2");
+    const faq = get(".u424-q");
+    await faq.first().focus();
+    await page.keyboard.press("Enter");
+    await expect(faq.first()).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Space");
+    await expect(faq.nth(1)).toHaveAttribute("aria-expanded", "true");
+    await expect(faq.first()).toHaveAttribute("aria-expanded", "false");
+    await page.keyboard.press("End");
+    await expect(faq.last()).toBeFocused();
+    await get(".download").scrollIntoViewIfNeeded();
+    if (width === 1440) {
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.waitForTimeout(900);
+      await page.screenshot({ path: output + "/closing.png", scale: "css" });
+      await get(".motion-toggle").click();
+      await expect(get(".motion-toggle")).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      await expect(get(".shader-scene canvas")).toHaveCount(0);
+    }
+    await get(".download .stores a").first().focus();
+    await page.keyboard.press("Tab");
+    await expect(get(".download .stores a").last()).toBeFocused();
+    assert.deepEqual(errors, []);
+    checks.push({
+      width,
+      height,
+      storeBottom: Math.ceil(bounds.y + bounds.height),
+      errors,
+    });
+    console.log("passed", width);
+    await page.close();
   }
-  assert.deepEqual(errors, []);
-  results.push({
-    name: mode,
-    status: "passed",
-    checks: ["headline visible", "store CTA usable", "no page errors"],
-  });
-  await context.close();
+  for (const mode of ["no-js", "no-webgl"]) {
+    const page = await browser.newPage({ javaScriptEnabled: mode !== "no-js" });
+    if (mode === "no-webgl")
+      await page.addInitScript(() => {
+        HTMLCanvasElement.prototype.getContext = () => null;
+      });
+    await page.goto(base);
+    await expect(page.locator(".hero .stores a").first()).toBeVisible();
+    if (mode === "no-js")
+      await expect(page.locator(".u424-a p").first()).toBeVisible();
+    await page.locator("#download").scrollIntoViewIfNeeded();
+    await expect(page.locator(".download .stores a").last()).toBeVisible();
+    await page.close();
+    checks.push({ mode, passed: true });
+  }
+  await writeFile(output + "/checks.json", JSON.stringify(checks, null, 2));
+} finally {
+  await browser.close();
 }
-await browser.close();
-await writeFile(`${out}/test-results.json`, JSON.stringify(results, null, 2));
-console.log(JSON.stringify(results, null, 2));

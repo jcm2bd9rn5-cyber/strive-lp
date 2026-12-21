@@ -1,7 +1,8 @@
-import { hydrateRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { App } from "./App";
+import "@fontsource/anton/latin-400.css";
 import "@fontsource/barlow-condensed/latin-700.css";
-import "@fontsource/barlow-condensed/latin-800.css";
-import "@fontsource/barlow-condensed/latin-900.css";
 import "./style.css";
-hydrateRoot(document.getElementById("root")!, <App />);
+const root = document.getElementById("root")!;
+if (root.childElementCount) hydrateRoot(root, <App />);
+else createRoot(root).render(<App />);
