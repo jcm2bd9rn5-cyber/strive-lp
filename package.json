@@ -7,15 +7,18 @@
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build && vite build --ssr src/prerender.tsx --outDir .prerender && node .prerender/prerender.js",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node tests/verify.mjs"
+    "test": "node tests/verify.mjs",
+    "offline": "npm run build && node scripts/offline.mjs"
   },
   "dependencies": {
+    "@fontsource/anton": "^5.3.1",
     "@fontsource/barlow-condensed": "5.2.8",
     "@number-flow/react": "0.6.2",
-    "lenis": "1.3.17",
+    "@paper-design/shaders": "0.0.84",
+    "lucide-react": "^1.94.0",
+    "qrcode.react": "^4.2.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "@paper-design/shaders": "0.0.84"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",

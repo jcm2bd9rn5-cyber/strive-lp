@@ -1,118 +1,94 @@
-import { useEffect, useRef } from "react";
-import { onFrame } from "../lib/scroll";
-import { clamp } from "../lib/math";
-import { useReducedMotion } from "../hooks/useReducedMotion";
+import { useState } from "react";
+import { ArrowUp, Pause, Play } from "lucide-react";
 import { links } from "../content";
-import { Brand, Label, StoreLinks } from "./Shared";
+import { Label, Brand, StoreLinks } from "./Shared";
 import { ShaderScene } from "./ShaderScene";
+
 export function Philosophy() {
-  const image = useRef<HTMLImageElement>(null);
-  const reduced = useReducedMotion();
-  useEffect(() => {
-    if (reduced) return;
-    return onFrame(() => {
-      const el = image.current;
-      if (!el) return;
-      const r = el.parentElement!.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      const p = clamp((innerHeight - r.top) / (innerHeight + r.height));
-      el.style.transform = `translateY(${(p - 0.5) * 60}px) scale(1.08)`;
-    });
-  }, [reduced]);
   return (
-    <section
-      className="philosophy"
-      id="philosophy"
-      aria-labelledby="philosophy-title"
-    >
-      <div className="philosophy-image">
-        <img
-          ref={image}
-          src="/assets/gym-plates.webp"
-          width="1184"
-          height="700"
-          alt="ジムに積まれたウエイトプレート"
-          loading="lazy"
-        />
-      </div>
-      <div className="philosophy-copy">
-        <Label>MADE BY A LIFTER. FOR LIFTERS.</Label>
-        <h2 id="philosophy-title">
-          自分が、
+    <section id="philosophy" className="story section">
+      <div className="wrap">
+        <Label>THE STORY</Label>
+        <h2>
+          自分が欲しかった。
           <br />
-          欲しかった。
-          <br />
-          <em>だから、作った。</em>
+          だから、作った。
         </h2>
         <p>
-          トレーニングを続ける一人のユーザーとして。
+          セットの直前に、前回の記録を探す。
           <br />
-          記録の小さな不便も、伸び悩む日の悔しさも。
+          そのひと手間をなくしたくて、Striveを作り始めました。
           <br />
-          自分が感じてきた課題から、Striveは生まれた。
+          昨日の自分に負けたくない。
+          <br />
+          そんな気持ちが、またジムに向かう力になるように。
         </p>
-        <p className="founder-sign">SHOGO / DEVELOPER & LIFTER</p>
+        <b>SHOGO &nbsp; / &nbsp; DEVELOPER & LIFTER</b>
       </div>
     </section>
   );
 }
 export function Download() {
+  const [paused, set] = useState(false);
   return (
-    <section
-      className="download section"
-      id="download"
-      aria-labelledby="download-title"
-    >
+    <section id="download" className="download section">
       <ShaderScene />
-      <div className="download-content wrap">
-        <Label>YOUR NEXT REP STARTS HERE.</Label>
-        <h2 id="download-title">
-          悔しさを、
-          <br />
-          <em>強さに変えろ。</em>
+      <div className="wrap">
+        <img
+          loading="lazy"
+          src="/assets/icon.webp"
+          alt="Strive"
+          width="84"
+          height="84"
+        />
+        <h2>
+          次の1セットを、
+          <br className="mobile-break" />
+          Striveに。
         </h2>
-        <p>昨日の自分を超える。その一歩を、今日。</p>
-        <div className="download-store-frame">
-          <ShaderScene border reactive />
-          <StoreLinks final />
-        </div>
-        <p className="availability">
-          iOS & Android <span>無料ダウンロード</span>
+        <p>
+          無料ダウンロード<span>iOS / Android</span>
         </p>
+        <StoreLinks qr />
       </div>
-      <div className="download-word" aria-hidden="true">
-        BEAT YESTERDAY.
-      </div>
+      <button
+        className="motion-toggle circle"
+        aria-pressed={paused}
+        aria-label={paused ? "モーション再開" : "モーション停止"}
+        onClick={() => {
+          set(!paused);
+          document.documentElement.classList.toggle("motion-paused", !paused);
+          document.dispatchEvent(new Event("strive-motionchange"));
+        }}
+      >
+        {paused ? <Play /> : <Pause />}
+      </button>
     </section>
   );
 }
 export function Footer() {
   return (
-    <footer className="footer wrap">
-      <div className="footer-top">
-        <a className="brand" href="#top" aria-label="Strive トップ">
+    <footer className="wrap">
+      <div>
+        <a href="#top" className="brand" aria-label="Strive トップ">
           <Brand />
         </a>
-        <p>負けたくない。だから、また行く。</p>
-        <a className="back-top" href="#top">
-          BACK TO TOP <span aria-hidden="true">＋</span>
-        </a>
-      </div>
-      <div className="footer-bottom">
-        <span>© 2026 STRIVE</span>
         <nav aria-label="フッター">
-          <a href={links.ios}>App Store</a>
-          <a href={links.android}>Google Play</a>
           <a href={links.privacy}>プライバシーポリシー</a>
           <a href={links.terms}>利用規約</a>
           <a href={links.support}>お問い合わせ</a>
         </nav>
-        <span>BUILT TO KEEP YOU GOING.</span>
+        <a href="#top" className="circle" aria-label="ページトップへ">
+          <ArrowUp />
+        </a>
       </div>
-      <p className="trademarks">
-        Apple、App StoreはApple Inc.の商標です。Google PlayはGoogle
-        LLCの商標です。
-      </p>
+      <div>
+        <small>© 2026 STRIVE</small>
+        <small>
+          Apple、App StoreはApple Inc.の商標です。Google PlayはGoogle
+          LLCの商標です。
+        </small>
+      </div>
     </footer>
   );
 }

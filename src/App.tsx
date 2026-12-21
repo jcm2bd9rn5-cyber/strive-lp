@@ -1,30 +1,20 @@
-import { useEffect, useState } from "react";
-import { Header } from "./components/Shared";
+import { useRef } from "react";
+import { Header, InstallDialog } from "./components/Shared";
 import { Hero, Proof } from "./components/Hero";
 import { ProductJourney } from "./components/ProductJourney";
 import { Growth } from "./components/Growth";
 import { Competition } from "./components/Competition";
 import { Download, Footer, Philosophy } from "./components/Closing";
-import { startScroll, onFrame } from "./lib/scroll";
-import { useReducedMotion } from "./hooks/useReducedMotion";
+import { FAQ } from "./components/FAQ";
+
 export function App() {
-  const reduced = useReducedMotion();
-  const [paused, setPaused] = useState(false);
-  useEffect(() => startScroll(reduced || paused), [reduced, paused]);
-  useEffect(() => {
-    const el = document.getElementById("page-progress");
-    return onFrame(() => {
-      if (el)
-        el.style.transform = `scaleX(${window.scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
-    });
-  }, []);
+  const dialog = useRef<HTMLDialogElement>(null);
   return (
     <>
       <a className="skip-link" href="#main">
         本文へ移動
       </a>
-      <div className="page-progress" id="page-progress" aria-hidden="true" />
-      <Header />
+      <Header install={() => dialog.current?.showModal()} />
       <main id="main">
         <Hero />
         <Proof />
@@ -32,20 +22,11 @@ export function App() {
         <Growth />
         <Competition />
         <Philosophy />
+        <FAQ />
         <Download />
       </main>
       <Footer />
-      <button
-        className="motion-toggle"
-        aria-pressed={paused}
-        onClick={() => {
-          setPaused(!paused);
-          document.documentElement.classList.toggle("motion-paused", !paused);
-          document.dispatchEvent(new Event("strive-motionchange"));
-        }}
-      >
-        {paused ? "モーション再開" : "モーション停止"}
-      </button>
+      <InstallDialog ref={dialog} />
     </>
   );
 }

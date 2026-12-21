@@ -1,11 +1,7 @@
-/** SVG ink-on and capsule marker animation adapted from SELENE Trajectory.tsx.
- * The original scroll path is now a real, selectable sample analytics series. */
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import NumberFlow from "@number-flow/react";
-import { onFrame } from "../lib/scroll";
-import { clamp, easeOutCubic } from "../lib/math";
 import { useReducedMotion } from "../hooks/useReducedMotion";
-import { Label, useInView } from "./Shared";
+import { Label } from "./Shared";
 const metrics = [
   {
     name: "推定1RM",
@@ -56,183 +52,156 @@ const metrics = [
     note: "スクワット・ベンチプレス・デッドリフトの合計を追う。",
   },
 ];
+
 export function Growth() {
-  const [metric, setMetric] = useState(0);
-  const [point, setPoint] = useState(11);
-  const { ref, visible } = useInView<HTMLElement>();
-  const path = useRef<SVGPathElement>(null);
-  const marker = useRef<SVGGElement>(null);
+  const [active, choose] = useState(0);
+  const [point, select] = useState(11);
   const reduced = useReducedMotion();
-  const m = metrics[metric];
-  const min = Math.min(...m.values) * 0.88,
-    max = Math.max(...m.values) * 1.08;
-  const points = m.values.map((v, i) => [
-    42 + i * 62,
-    220 - ((v - min) / (max - min)) * 170,
+  const m = metrics[active];
+  const low = Math.min(...m.values);
+  const span = Math.max(...m.values) - low;
+  const coords = m.values.map((v, i) => [
+    i * 60 + 20,
+    215 - ((v - low) / span) * 185,
   ]);
-  const d = points.map(([x, y], i) => `${i ? "L" : "M"}${x},${y}`).join(" ");
-  useEffect(() => {
-    if (!visible || !path.current) return;
-    const started = performance.now();
-    const length = path.current.getTotalLength();
-    return onFrame((time) => {
-      const k = reduced ? 1 : easeOutCubic(clamp((time - started) / 1300));
-      if (path.current) path.current.style.strokeDashoffset = String(1 - k);
-      if (marker.current && path.current) {
-        const pt = path.current.getPointAtLength(length * k);
-        marker.current.setAttribute("transform", `translate(${pt.x} ${pt.y})`);
-      }
-    });
-  }, [metric, visible, reduced]);
+  const line = "M" + coords.join(" L");
   const value = m.values[point];
+  const unit = active === 3 ? "月" : "週";
   return (
-    <section
-      className="growth section wrap"
-      id="growth"
-      ref={ref}
-      aria-labelledby="growth-title"
-    >
-      <div className="section-intro">
-        <div>
-          <Label>PROOF OF YOUR EFFORT</Label>
-          <h2 id="growth-title">
-            成長は、
-            <br />
-            <em>感覚で終わらせない。</em>
-          </h2>
-        </div>
+    <section id="growth" className="growth section">
+      <div className="wrap">
+        <Label>02 / ANALYTICS</Label>
+        <h2>伸びたのは、重量だけ？</h2>
         <p>
-          見えない日も、ちゃんと進んでいる。
+          自己ベストが動かない週も、回数や総重量は伸びているかもしれません。
           <br />
-          その積み重ねを、Striveが見える形にする。
+          6つの指標を切り替えて、積み重ねを振り返れます。
         </p>
-      </div>
-      <div className="analytics-panel">
-        <div className="metric-tabs" role="group" aria-label="分析する指標">
-          {metrics.map((m, i) => (
-            <button
-              key={m.name}
-              onClick={() => {
-                setMetric(i);
-                setPoint(11);
-              }}
-              aria-pressed={i === metric}
-            >
-              {m.name}
-            </button>
-          ))}
-        </div>
-        <div className="analytics-body">
-          <div className="metric-summary">
-            <p className="technical-label">{m.caption}</p>
-            <p className="metric-value">
-              <NumberFlow
-                value={value}
-                animated={!reduced}
-                format={{
-                  maximumFractionDigits: m.precision,
-                  minimumFractionDigits: m.precision,
+        <div className="analytics panel">
+          <div className="metric-tabs" role="group" aria-label="分析する指標">
+            {metrics.map((it, i) => (
+              <button
+                key={it.name}
+                aria-pressed={active === i}
+                onClick={() => {
+                  choose(i);
+                  select(11);
                 }}
-              />
-              <span>{m.unit}</span>
-            </p>
-            <p className="metric-gain">
-              +{(value - m.values[0]).toFixed(m.precision)} {m.unit}
-              <span>計測開始時との比較</span>
-            </p>
-            <p className="metric-description">{m.note}</p>
-            <span className="sample-tag">DEMO DATA / サンプルデータ</span>
+              >
+                {it.name}
+              </button>
+            ))}
           </div>
-          <div className="chart-area">
-            <div className="chart-meta">
-              <span>YOUR PROGRESS</span>
-              <span>12 WEEKS</span>
-            </div>
-            <svg
-              className="growth-chart"
-              viewBox="0 0 760 260"
-              role="img"
-              aria-label={`${m.name}の12週間のサンプル推移。${m.values.join("、")}${m.unit}`}
-            >
-              <defs>
-                <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#da233d" stopOpacity=".25" />
-                  <stop offset="1" stopColor="#da233d" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              {[50, 100, 150, 200].map((y) => (
-                <line
-                  key={y}
-                  x1="20"
-                  x2="748"
-                  y1={y}
-                  y2={y}
-                  stroke="#ffffff13"
-                  strokeDasharray="3 7"
+          <div className="analytics-body">
+            <div className="summary">
+              <b>{m.caption}</b>
+              <div className="metric-value">
+                <NumberFlow
+                  value={value}
+                  animated={!reduced}
+                  format={{ minimumFractionDigits: m.precision }}
                 />
-              ))}
-              <path d={`${d} L724,245 L42,245 Z`} fill="url(#chart-fill)" />
-              <path
-                ref={path}
-                d={d}
-                fill="none"
-                stroke="#e73950"
-                strokeWidth="3"
-                strokeLinejoin="round"
-                pathLength="1"
-                strokeDasharray="1"
-              />
-              <g ref={marker}>
-                <circle r="10" fill="#e7395022" />
-                <circle r="4" fill="#ffb6c0" />
-              </g>
-              <line
-                x1={points[point][0]}
-                x2={points[point][0]}
-                y1="20"
-                y2="245"
-                stroke="#fff5"
-                strokeDasharray="4 5"
-              />
-              <circle
-                cx={points[point][0]}
-                cy={points[point][1]}
-                r="5"
-                fill="#fff"
-              />
-              {points.map(([x, y], i) => (
-                <circle
-                  key={i}
-                  cx={x}
-                  cy={y}
-                  r="15"
-                  fill="transparent"
-                  onPointerEnter={() => setPoint(i)}
-                />
-              ))}
-            </svg>
-            <div className="chart-weeks">
-              {[0, 3, 7, 11].map((i) => (
-                <span key={i}>WEEK {String(i + 1).padStart(2, "0")}</span>
-              ))}
+                <span>{m.unit}</span>
+              </div>
+              <p>
+                開始時から{" "}
+                <strong>
+                  +{+(value - m.values[0]).toFixed(1)} {m.unit}
+                </strong>
+              </p>
+              <p>{m.note}</p>
             </div>
-            <label className="chart-slider">
-              データをたどる<span>WEEK {point + 1}</span>
+            <div className="chart">
+              <div className="chart-meta">
+                <b>
+                  {point + 1}
+                  {unit}目
+                </b>
+                <span>サンプルデータ</span>
+              </div>
+              <svg
+                viewBox="0 0 700 245"
+                role="img"
+                aria-label={m.name + "の推移 " + m.values.join("、") + m.unit}
+                onPointerMove={(e) => {
+                  if (e.pointerType !== "mouse") return;
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  select(
+                    Math.round(
+                      (((e.clientX - rect.left) * 700) / rect.width - 20) / 60,
+                    ),
+                  );
+                }}
+                onClick={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  select(
+                    Math.round(
+                      (((e.clientX - rect.left) * 700) / rect.width - 20) / 60,
+                    ),
+                  );
+                }}
+              >
+                <defs>
+                  <linearGradient id="red" x2="0" y2="1">
+                    <stop stopColor="#ff382a" stopOpacity=".4" />
+                    <stop offset="1" stopColor="#ff382a" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                {[30, 90, 150, 215].map((y) => (
+                  <path
+                    d={"M20 " + y + "h660"}
+                    key={y}
+                    stroke="#ffffff24"
+                    strokeDasharray="4 6"
+                  />
+                ))}
+                <path d={line + " L680 245 H20Z"} fill="url(#red)" />
+                <path
+                  key={active}
+                  className="series"
+                  d={line}
+                  pathLength="1"
+                  stroke="var(--red)"
+                  strokeWidth="4"
+                  strokeLinejoin="round"
+                  fill="none"
+                />
+                <path
+                  d={"M" + coords[point][0] + " 12v228"}
+                  stroke="#fffa"
+                  strokeDasharray="6 8"
+                />
+                {coords.map(([x, y], i) => (
+                  <circle
+                    cx={x}
+                    cy={y}
+                    r={i === point ? 9 : 5}
+                    fill={i === point ? "white" : "var(--red)"}
+                    key={i}
+                  />
+                ))}
+              </svg>
               <input
-                aria-label="表示する週"
                 type="range"
+                aria-label={"表示する" + unit}
+                aria-valuetext={point + 1 + unit + "目 " + value + m.unit}
                 min="0"
                 max="11"
                 value={point}
-                onChange={(e) => setPoint(Number(e.target.value))}
+                onChange={(e) => select(+e.target.value)}
               />
-            </label>
+              <div className="chart-meta">
+                {[1, 4, 8, 12].map((i) => (
+                  <span key={i}>
+                    {i}
+                    {unit}目
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
-      <p className="data-note">
-        表示しているグラフと数値は、機能を説明するためのサンプルです。実際のユーザーの実績ではありません。
-      </p>
     </section>
   );
 }
